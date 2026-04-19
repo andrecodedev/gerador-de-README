@@ -1,0 +1,339 @@
+import { createContext, useContext, ReactNode } from 'react';
+import { useLanguage } from '../hooks/useLanguage';
+
+const translations = {
+  'pt-BR': {
+    // Header
+    'header.title': 'Profile README Generator',
+    'header.examples': 'Exemplos',
+    'header.docs': 'Docs',
+    'header.community': 'Comunidade',
+
+    // Footer
+    'footer.about': 'Sobre',
+    'footer.privacy': 'Privacidade',
+    'footer.terms': 'Termos',
+    'footer.copyright': '© 2026 README Generator. Desenvolvido com ❤️ para a comunidade.',
+
+    // Sidebar
+    'sidebar.chooseTemplate': 'Escolha um Template',
+    'sidebar.searchTemplates': 'Buscar templates...',
+    'sidebar.addComponents': 'Adicionar Componentes',
+    'sidebar.searchComponents': 'Buscar componentes...',
+    'sidebar.configure': 'Configurar',
+    'sidebar.back': 'Voltar',
+    'sidebar.readmeCreated': 'README Criado!',
+    'sidebar.success': '✓ Seu README foi gerado com sucesso!',
+    'sidebar.copyCode': 'Copiar Código',
+    'sidebar.download': 'Baixar como .md',
+    'sidebar.createNew': 'Criar Novo README',
+    'sidebar.previous': 'Anterior',
+    'sidebar.next': 'Próximo',
+
+    // Templates
+    'template.minimal': 'Minimalista',
+    'template.professional': 'Profissional',
+    'template.creative': 'Criativo',
+    'template.techStack': 'Tech Stack',
+    'template.portfolio': 'Portfólio',
+    'template.scratch': 'Começar do Zero',
+
+    // Components
+    'component.githubStats': 'GitHub Stats',
+    'component.topLanguages': 'Top Languages',
+    'component.techStack': 'Tech Stack',
+    'component.trophies': 'Trophies',
+    'component.snake': 'Snake Animation',
+    'component.visitor': 'Visitor Badge',
+    'component.social': 'Social Links',
+    'component.activity': 'Recent Activity',
+
+    // Preview
+    'preview.settings': 'Configurações',
+    'preview.theme': 'Tema',
+    'preview.language': 'Idioma',
+    'preview.accessibility': 'Acessibilidade',
+    'preview.greeting': 'Olá, eu sou Desenvolvedor 👋',
+    'preview.subtitle': 'Criando projetos incríveis com código',
+    'preview.aboutMe': '📊 Sobre Mim',
+    'preview.aboutText': 'Desenvolvedor apaixonado por tecnologia e inovação. Sempre buscando aprender novas ferramentas e criar soluções que fazem diferença.',
+    'preview.addComponents': 'Adicione componentes na barra lateral para visualizar seu README',
+    'preview.generatedCode': 'Código Markdown Gerado',
+    'preview.copy': 'Copiar',
+
+    // Menus
+    'menu.theme.title': 'Tema da Interface',
+    'menu.theme.light': 'Claro',
+    'menu.theme.dark': 'Escuro',
+    'menu.theme.auto': 'Automático',
+    'menu.language.title': 'Idioma',
+    'menu.accessibility.title': 'Acessibilidade',
+    'menu.accessibility.highContrast': 'Alto Contraste',
+    'menu.accessibility.fontSize': 'Tamanho da Fonte',
+    'menu.accessibility.reducedMotion': 'Reduzir Animações',
+    'menu.accessibility.reset': 'Restaurar Padrão',
+    'menu.settings.title': 'Configurações',
+    'menu.settings.save': 'Salvar Progresso',
+    'menu.settings.export': 'Exportar Projeto',
+    'menu.settings.import': 'Importar Projeto',
+    'menu.settings.reset': 'Resetar Tudo',
+  },
+  'en-US': {
+    // Header
+    'header.title': 'Profile README Generator',
+    'header.examples': 'Examples',
+    'header.docs': 'Docs',
+    'header.community': 'Community',
+
+    // Footer
+    'footer.about': 'About',
+    'footer.privacy': 'Privacy',
+    'footer.terms': 'Terms',
+    'footer.copyright': '© 2026 README Generator. Built with ❤️ for the community.',
+
+    // Sidebar
+    'sidebar.chooseTemplate': 'Choose a Template',
+    'sidebar.searchTemplates': 'Search templates...',
+    'sidebar.addComponents': 'Add Components',
+    'sidebar.searchComponents': 'Search components...',
+    'sidebar.configure': 'Configure',
+    'sidebar.back': 'Back',
+    'sidebar.readmeCreated': 'README Created!',
+    'sidebar.success': '✓ Your README was generated successfully!',
+    'sidebar.copyCode': 'Copy Code',
+    'sidebar.download': 'Download as .md',
+    'sidebar.createNew': 'Create New README',
+    'sidebar.previous': 'Previous',
+    'sidebar.next': 'Next',
+
+    // Templates
+    'template.minimal': 'Minimalist',
+    'template.professional': 'Professional',
+    'template.creative': 'Creative',
+    'template.techStack': 'Tech Stack',
+    'template.portfolio': 'Portfolio',
+    'template.scratch': 'Start from Scratch',
+
+    // Components
+    'component.githubStats': 'GitHub Stats',
+    'component.topLanguages': 'Top Languages',
+    'component.techStack': 'Tech Stack',
+    'component.trophies': 'Trophies',
+    'component.snake': 'Snake Animation',
+    'component.visitor': 'Visitor Badge',
+    'component.social': 'Social Links',
+    'component.activity': 'Recent Activity',
+
+    // Preview
+    'preview.settings': 'Settings',
+    'preview.theme': 'Theme',
+    'preview.language': 'Language',
+    'preview.accessibility': 'Accessibility',
+    'preview.greeting': 'Hi there, I\'m a Developer 👋',
+    'preview.subtitle': 'Creating amazing projects with code',
+    'preview.aboutMe': '📊 About Me',
+    'preview.aboutText': 'Developer passionate about technology and innovation. Always seeking to learn new tools and create solutions that make a difference.',
+    'preview.addComponents': 'Add components from the sidebar to preview your README',
+    'preview.generatedCode': 'Generated Markdown Code',
+    'preview.copy': 'Copy',
+
+    // Menus
+    'menu.theme.title': 'Interface Theme',
+    'menu.theme.light': 'Light',
+    'menu.theme.dark': 'Dark',
+    'menu.theme.auto': 'Auto',
+    'menu.language.title': 'Language',
+    'menu.accessibility.title': 'Accessibility',
+    'menu.accessibility.highContrast': 'High Contrast',
+    'menu.accessibility.fontSize': 'Font Size',
+    'menu.accessibility.reducedMotion': 'Reduce Motion',
+    'menu.accessibility.reset': 'Restore Default',
+    'menu.settings.title': 'Settings',
+    'menu.settings.save': 'Save Progress',
+    'menu.settings.export': 'Export Project',
+    'menu.settings.import': 'Import Project',
+    'menu.settings.reset': 'Reset All',
+  },
+  'es-ES': {
+    // Header
+    'header.title': 'Generador de README de Perfil',
+    'header.examples': 'Ejemplos',
+    'header.docs': 'Documentación',
+    'header.community': 'Comunidad',
+
+    // Footer
+    'footer.about': 'Acerca de',
+    'footer.privacy': 'Privacidad',
+    'footer.terms': 'Términos',
+    'footer.copyright': '© 2026 README Generator. Hecho con ❤️ para la comunidad.',
+
+    // Sidebar
+    'sidebar.chooseTemplate': 'Elige una Plantilla',
+    'sidebar.searchTemplates': 'Buscar plantillas...',
+    'sidebar.addComponents': 'Agregar Componentes',
+    'sidebar.searchComponents': 'Buscar componentes...',
+    'sidebar.configure': 'Configurar',
+    'sidebar.back': 'Volver',
+    'sidebar.readmeCreated': '¡README Creado!',
+    'sidebar.success': '✓ ¡Tu README se generó con éxito!',
+    'sidebar.copyCode': 'Copiar Código',
+    'sidebar.download': 'Descargar como .md',
+    'sidebar.createNew': 'Crear Nuevo README',
+    'sidebar.previous': 'Anterior',
+    'sidebar.next': 'Siguiente',
+
+    // Templates
+    'template.minimal': 'Minimalista',
+    'template.professional': 'Profesional',
+    'template.creative': 'Creativo',
+    'template.techStack': 'Stack Tecnológico',
+    'template.portfolio': 'Portafolio',
+    'template.scratch': 'Empezar de Cero',
+
+    // Components
+    'component.githubStats': 'Estadísticas de GitHub',
+    'component.topLanguages': 'Lenguajes Principales',
+    'component.techStack': 'Stack Tecnológico',
+    'component.trophies': 'Trofeos',
+    'component.snake': 'Animación de Serpiente',
+    'component.visitor': 'Insignia de Visitantes',
+    'component.social': 'Enlaces Sociales',
+    'component.activity': 'Actividad Reciente',
+
+    // Preview
+    'preview.settings': 'Configuración',
+    'preview.theme': 'Tema',
+    'preview.language': 'Idioma',
+    'preview.accessibility': 'Accesibilidad',
+    'preview.greeting': 'Hola, soy Desarrollador 👋',
+    'preview.subtitle': 'Creando proyectos increíbles con código',
+    'preview.aboutMe': '📊 Sobre Mí',
+    'preview.aboutText': 'Desarrollador apasionado por la tecnología y la innovación. Siempre buscando aprender nuevas herramientas y crear soluciones que marquen la diferencia.',
+    'preview.addComponents': 'Agrega componentes desde la barra lateral para previsualizar tu README',
+    'preview.generatedCode': 'Código Markdown Generado',
+    'preview.copy': 'Copiar',
+
+    // Menus
+    'menu.theme.title': 'Tema de la Interfaz',
+    'menu.theme.light': 'Claro',
+    'menu.theme.dark': 'Oscuro',
+    'menu.theme.auto': 'Automático',
+    'menu.language.title': 'Idioma',
+    'menu.accessibility.title': 'Accesibilidad',
+    'menu.accessibility.highContrast': 'Alto Contraste',
+    'menu.accessibility.fontSize': 'Tamaño de Fuente',
+    'menu.accessibility.reducedMotion': 'Reducir Animaciones',
+    'menu.accessibility.reset': 'Restaurar Predeterminado',
+    'menu.settings.title': 'Configuración',
+    'menu.settings.save': 'Guardar Progreso',
+    'menu.settings.export': 'Exportar Proyecto',
+    'menu.settings.import': 'Importar Proyecto',
+    'menu.settings.reset': 'Restablecer Todo',
+  },
+  'fr-FR': {
+    // Header
+    'header.title': 'Générateur de README de Profil',
+    'header.examples': 'Exemples',
+    'header.docs': 'Documentation',
+    'header.community': 'Communauté',
+
+    // Footer
+    'footer.about': 'À propos',
+    'footer.privacy': 'Confidentialité',
+    'footer.terms': 'Conditions',
+    'footer.copyright': '© 2026 README Generator. Créé avec ❤️ pour la communauté.',
+
+    // Sidebar
+    'sidebar.chooseTemplate': 'Choisir un Modèle',
+    'sidebar.searchTemplates': 'Rechercher des modèles...',
+    'sidebar.addComponents': 'Ajouter des Composants',
+    'sidebar.searchComponents': 'Rechercher des composants...',
+    'sidebar.configure': 'Configurer',
+    'sidebar.back': 'Retour',
+    'sidebar.readmeCreated': 'README Créé!',
+    'sidebar.success': '✓ Votre README a été généré avec succès!',
+    'sidebar.copyCode': 'Copier le Code',
+    'sidebar.download': 'Télécharger en .md',
+    'sidebar.createNew': 'Créer un Nouveau README',
+    'sidebar.previous': 'Précédent',
+    'sidebar.next': 'Suivant',
+
+    // Templates
+    'template.minimal': 'Minimaliste',
+    'template.professional': 'Professionnel',
+    'template.creative': 'Créatif',
+    'template.techStack': 'Stack Technologique',
+    'template.portfolio': 'Portfolio',
+    'template.scratch': 'Partir de Zéro',
+
+    // Components
+    'component.githubStats': 'Statistiques GitHub',
+    'component.topLanguages': 'Langages Principaux',
+    'component.techStack': 'Stack Technologique',
+    'component.trophies': 'Trophées',
+    'component.snake': 'Animation Serpent',
+    'component.visitor': 'Badge de Visiteurs',
+    'component.social': 'Liens Sociaux',
+    'component.activity': 'Activité Récente',
+
+    // Preview
+    'preview.settings': 'Paramètres',
+    'preview.theme': 'Thème',
+    'preview.language': 'Langue',
+    'preview.accessibility': 'Accessibilité',
+    'preview.greeting': 'Salut, je suis Développeur 👋',
+    'preview.subtitle': 'Créer des projets incroyables avec du code',
+    'preview.aboutMe': '📊 À Propos de Moi',
+    'preview.aboutText': 'Développeur passionné par la technologie et l\'innovation. Toujours à la recherche de nouveaux outils et de solutions qui font la différence.',
+    'preview.addComponents': 'Ajoutez des composants depuis la barre latérale pour prévisualiser votre README',
+    'preview.generatedCode': 'Code Markdown Généré',
+    'preview.copy': 'Copier',
+
+    // Menus
+    'menu.theme.title': 'Thème de l\'Interface',
+    'menu.theme.light': 'Clair',
+    'menu.theme.dark': 'Sombre',
+    'menu.theme.auto': 'Automatique',
+    'menu.language.title': 'Langue',
+    'menu.accessibility.title': 'Accessibilité',
+    'menu.accessibility.highContrast': 'Contraste Élevé',
+    'menu.accessibility.fontSize': 'Taille de Police',
+    'menu.accessibility.reducedMotion': 'Réduire les Animations',
+    'menu.accessibility.reset': 'Restaurer par Défaut',
+    'menu.settings.title': 'Paramètres',
+    'menu.settings.save': 'Sauvegarder la Progression',
+    'menu.settings.export': 'Exporter le Projet',
+    'menu.settings.import': 'Importer le Projet',
+    'menu.settings.reset': 'Tout Réinitialiser',
+  },
+};
+
+interface LanguageContextType {
+  t: (key: string) => string;
+  language: string;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const { language } = useLanguage();
+
+  const t = (key: string): string => {
+    const lang = language as keyof typeof translations;
+    return translations[lang]?.[key as keyof typeof translations['pt-BR']] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ t, language }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useTranslation() {
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error('useTranslation must be used within LanguageProvider');
+  }
+  return context;
+}
