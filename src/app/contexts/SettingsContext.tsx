@@ -14,6 +14,7 @@ interface SettingsContextType {
   reducedMotion: boolean;
   setReducedMotion: (val: boolean) => void;
   t: (key: string) => string;
+  resetSettings: () => void;
 }
 
 const translations: Record<string, Record<string, string>> = {
@@ -45,14 +46,15 @@ const translations: Record<string, Record<string, string>> = {
     'template.techStack': 'Tech Stack',
     'template.portfolio': 'Portfólio',
     'template.scratch': 'Começar do Zero',
+    'component.header': 'Saudação do Topo',
     'component.githubStats': 'GitHub Stats',
     'component.topLanguages': 'Top Languages',
     'component.techStack': 'Tech Stack',
-    'component.trophies': 'Trophies',
+    'component.githubTrophies': 'Trophies',
     'component.snake': 'Snake Animation',
     'component.visitor': 'Visitor Badge',
     'component.social': 'Social Links',
-    'component.activity': 'Recent Activity',
+    'component.activityGraph': 'Recent Activity',
     'preview.settings': 'Configurações',
     'preview.theme': 'Tema',
     'preview.language': 'Idioma',
@@ -108,14 +110,15 @@ const translations: Record<string, Record<string, string>> = {
     'template.techStack': 'Tech Stack',
     'template.portfolio': 'Portfolio',
     'template.scratch': 'Start from Scratch',
+    'component.header': 'Header Greeting',
     'component.githubStats': 'GitHub Stats',
     'component.topLanguages': 'Top Languages',
     'component.techStack': 'Tech Stack',
-    'component.trophies': 'Trophies',
+    'component.githubTrophies': 'Trophies',
     'component.snake': 'Snake Animation',
     'component.visitor': 'Visitor Badge',
     'component.social': 'Social Links',
-    'component.activity': 'Recent Activity',
+    'component.activityGraph': 'Recent Activity',
     'preview.settings': 'Settings',
     'preview.theme': 'Theme',
     'preview.language': 'Language',
@@ -174,11 +177,11 @@ const translations: Record<string, Record<string, string>> = {
     'component.githubStats': 'Estadísticas de GitHub',
     'component.topLanguages': 'Lenguajes Principales',
     'component.techStack': 'Stack Tecnológico',
-    'component.trophies': 'Trofeos',
+    'component.githubTrophies': 'Trofeos',
     'component.snake': 'Animación de Serpiente',
     'component.visitor': 'Insignia de Visitantes',
     'component.social': 'Enlaces Sociales',
-    'component.activity': 'Actividad Reciente',
+    'component.activityGraph': 'Actividad Reciente',
     'preview.settings': 'Configuración',
     'preview.theme': 'Tema',
     'preview.language': 'Idioma',
@@ -237,11 +240,11 @@ const translations: Record<string, Record<string, string>> = {
     'component.githubStats': 'Statistiques GitHub',
     'component.topLanguages': 'Langages Principaux',
     'component.techStack': 'Stack Technologique',
-    'component.trophies': 'Trophées',
+    'component.githubTrophies': 'Trophées',
     'component.snake': 'Animation Serpent',
     'component.visitor': 'Badge de Visiteurs',
     'component.social': 'Liens Sociaux',
-    'component.activity': 'Activité Récente',
+    'component.activityGraph': 'Activité Récente',
     'preview.settings': 'Paramètres',
     'preview.theme': 'Thème',
     'preview.language': 'Langue',
@@ -317,6 +320,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     return translations[language]?.[key] || translations['pt-BR']?.[key] || key;
   };
 
+  const resetSettings = () => {
+    setTheme('light');
+    setLanguage('pt-BR');
+    setHighContrast(false);
+    setFontSize(16);
+    setReducedMotion(false);
+  };
+
   return (
     <SettingsContext.Provider value={{
       theme, setTheme,
@@ -324,7 +335,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       highContrast, setHighContrast,
       fontSize, setFontSize,
       reducedMotion, setReducedMotion,
-      t
+      t,
+      resetSettings
     }}>
       {children}
     </SettingsContext.Provider>

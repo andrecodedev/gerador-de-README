@@ -1,5 +1,4 @@
-import { useAccessibility } from '../hooks/useAccessibility';
-import { useTranslation } from '../contexts/LanguageContext';
+import { useSettings } from '../contexts/SettingsContext';
 
 interface AccessibilityMenuProps {
   onClose: () => void;
@@ -12,9 +11,9 @@ export default function AccessibilityMenu({ onClose }: AccessibilityMenuProps) {
     fontSize,
     setFontSize,
     reducedMotion,
-    setReducedMotion
-  } = useAccessibility();
-  const { t } = useTranslation();
+    setReducedMotion,
+    t
+  } = useSettings();
 
   return (
     <>

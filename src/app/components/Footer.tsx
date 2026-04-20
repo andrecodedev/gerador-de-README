@@ -1,7 +1,7 @@
-import { useTranslation } from '../contexts/LanguageContext';
+import { useSettings } from '../contexts/SettingsContext';
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t } = useSettings();
 
   return (
     <footer className="bg-white dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 px-8 py-4 flex items-center justify-between transition-colors">
