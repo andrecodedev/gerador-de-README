@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Settings, ArrowLeft } from 'lucide-react';
+import { Toaster, toast } from 'sonner';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Sidebar from './components/Sidebar';
@@ -40,6 +42,22 @@ export default function App() {
   const [generatedMarkdown, setGeneratedMarkdown] = useState<string>('');
   const [showCode, setShowCode] = useState(false);
   const [githubUsername, setGithubUsername] = useState<string>('');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [showHeader, setShowHeader] = useState(true);
+  const [showFooter, setShowFooter] = useState(true);
+
+  const handleScrollProgress = (direction: 'up' | 'down' | 'center') => {
+    if (direction === 'up') {
+      setShowHeader(true);
+      setShowFooter(false);
+    } else if (direction === 'down') {
+      setShowHeader(false);
+      setShowFooter(true);
+    } else {
+      setShowHeader(false);
+      setShowFooter(false);
+    }
+  };
 
   const templatePresets: Record<string, string[]> = {
     '1': ['header', '0', '1', '7'], // Minimalista
@@ -67,6 +85,7 @@ export default function App() {
 
   const handleConfigComponent = (componentId: string) => {
     setSelectedComponentForConfig(componentId);
+    setIsSidebarOpen(true);
     if (currentStep === 1) setCurrentStep(2);
   };
 
@@ -156,53 +175,86 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-neutral-50 dark:bg-neutral-900 transition-colors overflow-hidden">
-      <Header 
-        githubUsername={githubUsername}
-        onSetGithubUsername={setGithubUsername}
-        onReset={handleReset}
-        projectData={{ components, githubUsername, selectedTemplate }}
-      />
-
-      <main className="flex-1 flex overflow-hidden">
-        <Sidebar
-          currentStep={currentStep}
-          selectedTemplate={selectedTemplate}
-          components={components}
-          selectedComponentForConfig={selectedComponentForConfig}
-          onTemplateSelect={handleTemplateSelect}
-          onComponentToggle={handleComponentToggle}
-          onConfigComponent={handleConfigComponent}
-          onUpdateComponentConfig={handleUpdateComponentConfig}
-          onMoveComponent={moveComponent}
-          onBackToComponents={handleBackToComponents}
-          onGenerateReadme={handleGenerateReadme}
-          onStepChange={handleStepChange}
-          onShowCode={() => setShowCode(true)}
-          showCode={showCode}
-          generatedMarkdown={generatedMarkdown}
-          onCopyReadme={handleCopyReadme}
-          onDownloadReadme={handleDownloadReadme}
-          onReset={handleReset}
+    <div className="h-screen flex bg-neutral-50 dark:bg-neutral-900 transition-colors overflow-hidden">
+      {/* Sidebar - Fixa lateral no Desktop, Overlay no Mobile */}
+      {isSidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] md:hidden transition-opacity"
+          onClick={() => setIsSidebarOpen(false)}
         />
+      )}
 
-        <Preview
-          currentStep={currentStep}
-          components={components.filter(c => c.enabled)}
-          generatedMarkdown={generatedMarkdown}
-          onReset={handleReset}
-          allComponents={components}
-          selectedTemplate={selectedTemplate}
-          onConfigComponent={handleConfigComponent}
-          onMoveComponent={moveComponent}
-          githubUsername={githubUsername}
-          onSetGithubUsername={setGithubUsername}
-          showCode={showCode}
-          onShowCode={() => setShowCode(true)}
-        />
+      <aside className={`h-full bg-white dark:bg-neutral-800 border-r border-neutral-200 dark:border-neutral-700 transition-all duration-300 ease-in-out z-[110] relative ${
+        isSidebarOpen ? 'w-[85vw] md:w-[400px]' : 'w-0 overflow-hidden border-none'
+      } fixed md:static`}>
+        <div className="w-[85vw] md:w-[400px] h-full overflow-hidden">
+          <Sidebar
+            currentStep={currentStep}
+            selectedTemplate={selectedTemplate}
+            components={components}
+            selectedComponentForConfig={selectedComponentForConfig}
+            onTemplateSelect={handleTemplateSelect}
+            onComponentToggle={handleComponentToggle}
+            onConfigComponent={handleConfigComponent}
+            onUpdateComponentConfig={handleUpdateComponentConfig}
+            onMoveComponent={moveComponent}
+            onBackToComponents={handleBackToComponents}
+            onGenerateReadme={handleGenerateReadme}
+            onStepChange={handleStepChange}
+            onShowCode={() => setShowCode(true)}
+            showCode={showCode}
+            generatedMarkdown={generatedMarkdown}
+            onCopyReadme={handleCopyReadme}
+            onDownloadReadme={handleDownloadReadme}
+            onReset={handleReset}
+          />
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <main className="flex-1 flex flex-col h-full overflow-hidden relative">
+        {/* Toggle Button - Inteligente: se move junto com a lateral */}
+        <button
+          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          className={`fixed z-[120] p-4 w-fit bg-blue-600 text-white rounded-2xl shadow-2xl hover:bg-blue-700 active:scale-95 transition-all duration-300 flex items-center gap-2 group ${
+            isSidebarOpen 
+              ? 'top-6 right-6 md:top-auto md:bottom-10 md:left-[370px] bg-neutral-900 dark:bg-white dark:text-neutral-900 shadow-none ring-4 ring-white/10' 
+              : 'bottom-10 left-6'
+          }`}
+          title={isSidebarOpen ? 'Esconder lateral' : 'Mostrar lateral'}
+        >
+          {isSidebarOpen ? <ArrowLeft className="w-5 h-5" /> : <Settings className="w-5 h-5 group-hover:rotate-90 transition-transform" />}
+          <span className="text-xs font-black uppercase tracking-widest">{isSidebarOpen ? 'Fechar' : 'Configurações'}</span>
+        </button>
+
+        {showHeader && (
+          <Header 
+            githubUsername={githubUsername}
+            onSetGithubUsername={setGithubUsername}
+            onReset={handleReset}
+            projectData={{ components, githubUsername, selectedTemplate }}
+          />
+        )}
+
+        <div className="flex-1 relative min-h-0">
+          <Preview
+            currentStep={currentStep}
+            components={components.filter(c => c.enabled)}
+            generatedMarkdown={generatedMarkdown}
+            onReset={handleReset}
+            allComponents={components}
+            selectedTemplate={selectedTemplate}
+            onConfigComponent={handleConfigComponent}
+            onMoveComponent={moveComponent}
+            githubUsername={githubUsername}
+            onSetGithubUsername={setGithubUsername}
+            showCode={showCode}
+            onShowCode={() => setShowCode(true)}
+            onScrollProgress={handleScrollProgress}
+          />
+        </div>
+        <Toaster position="bottom-right" />
       </main>
-
-      <Footer />
     </div>
   );
 }

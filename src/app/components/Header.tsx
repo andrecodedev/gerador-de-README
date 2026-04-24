@@ -15,10 +15,10 @@ export default function Header({ githubUsername, onSetGithubUsername, onReset, p
   const [showSettings, setShowSettings] = useState(false);
 
   return (
-    <header className="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700 px-8 py-4 flex items-center justify-between transition-colors relative z-50">
-      <div className="flex items-center gap-3">
-        <Github className="w-8 h-8 text-neutral-900 dark:text-white" />
-        <h1 className="text-2xl font-black text-neutral-900 dark:text-white tracking-tighter">{t('header.title')}</h1>
+    <header className="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700 px-4 md:px-8 py-4 flex items-center justify-between transition-colors relative z-50">
+      <div className="flex items-center gap-2 md:gap-3">
+        <Github className="w-6 h-6 md:w-8 md:h-8 text-neutral-900 dark:text-white" />
+        <h1 className="text-xl md:text-2xl font-black text-neutral-900 dark:text-white tracking-tighter">{t('header.title')}</h1>
       </div>
 
       <nav className="flex items-center gap-8">

@@ -72,7 +72,7 @@ export default function Sidebar({
   };
 
   return (
-    <aside className="w-[350px] lg:w-[400px] bg-white dark:bg-neutral-800 border-r border-neutral-200 dark:border-neutral-700 flex flex-col transition-colors">
+    <aside className="w-full h-full bg-white dark:bg-neutral-800 border-r border-neutral-200 dark:border-neutral-700 flex flex-col transition-colors">
       <div className="flex-1 overflow-y-auto p-6 space-y-6">
         {currentStep === 1 && (
           <div className="animate-in fade-in slide-in-from-left-4 duration-300">
@@ -142,9 +142,10 @@ export default function Sidebar({
               {filteredComponents.map(component => (
                 <div
                   key={component.id}
+                  onClick={() => component.enabled && onConfigComponent(component.id)}
                   className={`flex items-center gap-3 p-3 border-2 rounded-2xl transition-all ${
                     component.enabled
-                      ? 'bg-blue-50/50 dark:bg-blue-900/10 border-blue-500/20'
+                      ? 'bg-blue-50/50 dark:bg-blue-900/10 border-blue-500/20 cursor-pointer hover:border-blue-500/40 hover:shadow-md'
                       : 'bg-neutral-50 dark:bg-neutral-900 border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 shadow-sm'
                   }`}
                 >
@@ -156,16 +157,15 @@ export default function Sidebar({
                   </div>
                   <div className="flex items-center gap-1">
                     {component.enabled && (
-                      <button
-                        onClick={() => onConfigComponent(component.id)}
-                        className="p-2 hover:bg-white dark:hover:bg-neutral-700 rounded-lg text-blue-600 dark:text-blue-400 transition-colors cursor-pointer"
-                        aria-label={t('sidebar.configure')}
-                      >
+                      <div className="p-2 text-blue-600 dark:text-blue-400">
                         <Settings className="w-4 h-4" />
-                      </button>
+                      </div>
                     )}
                     <button
-                      onClick={() => onComponentToggle(component.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onComponentToggle(component.id);
+                      }}
                       className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-all cursor-pointer ${
                         component.enabled
                           ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/20'
@@ -295,7 +295,7 @@ export default function Sidebar({
                     />
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.githubStats' ? (
+              ) : selectedComponent.id === '1' ? (
                 <div className="space-y-6">
                   <div>
                     <label className="block text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-3">Tema do Cartão</label>
@@ -336,7 +336,7 @@ export default function Sidebar({
                      </div>
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.techStack' ? (
+              ) : selectedComponent.id === '3' ? (
                 <div className="space-y-6">
                   <div>
                     <label className="flex items-center gap-2 text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-3">Minhas Tecnologias</label>
@@ -393,7 +393,7 @@ export default function Sidebar({
                     </div>
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.topLanguages' ? (
+              ) : selectedComponent.id === '2' ? (
                 <div className="space-y-6">
                   <div>
                     <label className="block text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-3">Tema</label>
@@ -432,7 +432,7 @@ export default function Sidebar({
                     </div>
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.githubTrophies' ? (
+              ) : selectedComponent.id === '4' ? (
                 <div className="space-y-6">
                   <div>
                     <label className="block text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-3">Tema dos Troféus</label>
@@ -453,7 +453,7 @@ export default function Sidebar({
                     </div>
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.activityGraph' ? (
+              ) : selectedComponent.id === '8' ? (
                 <div className="space-y-6">
                   <div>
                     <label className="block text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-3">Cor do Gráfico</label>
@@ -474,7 +474,7 @@ export default function Sidebar({
                     </div>
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.social' ? (
+              ) : selectedComponent.id === '7' ? (
                 <div className="space-y-6">
                   <div className="space-y-4">
                     {[
@@ -503,7 +503,7 @@ export default function Sidebar({
                     ))}
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.snake' ? (
+              ) : selectedComponent.id === '5' ? (
                 <div className="space-y-6">
                   <div>
                     <label className="block text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-3">Esquema de Cores</label>
@@ -524,7 +524,7 @@ export default function Sidebar({
                     </div>
                   </div>
                 </div>
-              ) : selectedComponent.name === 'component.visitor' ? (
+              ) : selectedComponent.id === '6' ? (
                 <div className="space-y-6">
                   <div>
                     <label className="block text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-3">Cor do Contador</label>
@@ -652,7 +652,7 @@ export default function Sidebar({
               key={step}
               onClick={() => currentStep >= step && onStepChange(step)}
               className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
-                currentStep === step
+                currentStep === step && !(step === 3 && showCode)
                   ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30 scale-110'
                   : currentStep > step || (step === 3 && showCode)
                   ? 'bg-green-500 text-white'
