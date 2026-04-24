@@ -358,7 +358,7 @@ export default function Preview({
           onScroll={handleScroll}
         >
           <div className="flex-1 w-full flex flex-col">
-            <div className="max-w-4xl mx-auto w-full flex-1 p-4 md:p-8 lg:p-12 d-flex align-items-center">
+            <div className="flex-1 p-4 md:p-8 lg:p-12 d-flex align-items-center">
               <div className="bg-white dark:bg-neutral-800 rounded-[40px] shadow-2xl border border-neutral-100 dark:border-neutral-700/50 overflow-hidden animate-in fade-in zoom-in-95 duration-500">
                  {currentStep === 3 && showCode ? (
                   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
